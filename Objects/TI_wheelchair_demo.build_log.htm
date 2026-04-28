@@ -27,84 +27,67 @@ Project File Date:  04/28/2026
 <h2>Output:</h2>
 *** Using Compiler 'V6.10.1', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
 Build target 'TI_wheelchair_demo'
-main.c(30): error: use of undeclared identifier 'DL_UART_MAIN_WORD_LENGTH_8'
-        .wordLength = DL_UART_MAIN_WORD_LENGTH_8,
-                      ^
-main.c(31): error: use of undeclared identifier 'DL_UART_MAIN_STOP_BITS_1'
-        .stopBits = DL_UART_MAIN_STOP_BITS_1,
-                    ^
-main.c(33): error: use of undeclared identifier 'DL_UART_MAIN_DIRECTION_TX_ONLY'; did you mean 'DL_UART_DIRECTION_TX_RX'?
-        .direction = DL_UART_MAIN_DIRECTION_TX_ONLY,
-                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-                     DL_UART_DIRECTION_TX_RX
-./source\ti/driverlib/dl_uart.h(359): note: 'DL_UART_DIRECTION_TX_RX' declared here
-    DL_UART_DIRECTION_TX_RX = (UART_CTL0_RXE_ENABLE | UART_CTL0_TXE_ENABLE),
+main.c(46): error: use of undeclared identifier 'DL_GPIO_IOMUX_PINCM_PFUNC1'
+    DL_GPIO_initPeripheralOutputFunction(PIN_UART1_TX, DL_GPIO_IOMUX_PINCM_PFUNC1);
+                                                       ^
+main.c(66): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIME_16_CYCLES'
+    DL_ADC12_setSampleTime0(ADC0, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+                                  ^
+main.c(69): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIMER_SOURCE_ST0'; did you mean 'DL_ADC12_SAMPLING_SOURCE_AUTO'?
+        DL_ADC12_REFERENCE_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIMER_SOURCE_ST0,
+                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                         DL_ADC12_SAMPLING_SOURCE_AUTO
+./source/ti/driverlib\dl_adc12.h(921): note: 'DL_ADC12_SAMPLING_SOURCE_AUTO' declared here
+    DL_ADC12_SAMPLING_SOURCE_AUTO = ADC12_CTL1_SAMPMODE_AUTO,
     ^
-main.c(37): error: use of undeclared identifier 'DL_UART_MAIN_BAUD_RATE_115200'
-    DL_UART_Main_configBaudRate(UART1, DL_UART_MAIN_BAUD_RATE_115200, DL_SYSCLOCK_BUSCLK_FREQ);
-                                       ^
-main.c(37): error: use of undeclared identifier 'DL_SYSCLOCK_BUSCLK_FREQ'
-    DL_UART_Main_configBaudRate(UART1, DL_UART_MAIN_BAUD_RATE_115200, DL_SYSCLOCK_BUSCLK_FREQ);
-                                                                      ^
-main.c(39): error: use of undeclared identifier 'DL_GPIO_IOMUX_PINCM_PFUNC1'
-    DL_GPIO_initPeripheralOutputFunction(GPIOA, DL_GPIO_PIN_0, DL_GPIO_IOMUX_PINCM_PFUNC1);
-                                                               ^
-main.c(59): error: use of undeclared identifier 'DL_ADC12_MEM_IDX_00'
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_00, DL_ADC12_INPUT_CH_0,
-                                       ^
-main.c(59): error: use of undeclared identifier 'DL_ADC12_INPUT_CH_0'
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_00, DL_ADC12_INPUT_CH_0,
-                                                            ^
-main.c(60): error: use of undeclared identifier 'DL_ADC12_REF_VOLTAGE_VDDA'
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+main.c(71): error: use of undeclared identifier 'DL_ADC12_TRIGGER_MODE_DISABLED'; did you mean 'DL_ADC12_REPEAT_MODE_DISABLED'?
+        DL_ADC12_TRIGGER_MODE_DISABLED, DL_ADC12_WINDOWS_COMP_MODE_DISABLED);
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        DL_ADC12_REPEAT_MODE_DISABLED
+./source/ti/driverlib\dl_adc12.h(914): note: 'DL_ADC12_REPEAT_MODE_DISABLED' declared here
+    DL_ADC12_REPEAT_MODE_DISABLED = ADC12_CTL1_CONSEQ_SINGLE
+    ^
+main.c(74): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIMER_SOURCE_ST0'; did you mean 'DL_ADC12_SAMPLING_SOURCE_AUTO'?
+        DL_ADC12_REFERENCE_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIMER_SOURCE_ST0,
+                                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                         DL_ADC12_SAMPLING_SOURCE_AUTO
+./source/ti/driverlib\dl_adc12.h(921): note: 'DL_ADC12_SAMPLING_SOURCE_AUTO' declared here
+    DL_ADC12_SAMPLING_SOURCE_AUTO = ADC12_CTL1_SAMPMODE_AUTO,
+    ^
+main.c(76): error: use of undeclared identifier 'DL_ADC12_TRIGGER_MODE_DISABLED'; did you mean 'DL_ADC12_REPEAT_MODE_DISABLED'?
+        DL_ADC12_TRIGGER_MODE_DISABLED, DL_ADC12_WINDOWS_COMP_MODE_DISABLED);
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+        DL_ADC12_REPEAT_MODE_DISABLED
+./source/ti/driverlib\dl_adc12.h(914): note: 'DL_ADC12_REPEAT_MODE_DISABLED' declared here
+    DL_ADC12_REPEAT_MODE_DISABLED = ADC12_CTL1_CONSEQ_SINGLE
+    ^
+main.c(110): warning: implicit declaration of function 'DL_UART_Main_getStatus' is invalid in C99 [-Wimplicit-function-declaration]
+        while (!(DL_UART_Main_getStatus(UART1) & DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY));
+                 ^
+main.c(110): error: use of undeclared identifier 'DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY'
+        while (!(DL_UART_Main_getStatus(UART1) & DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY));
+                                                 ^
+main.c(111): warning: implicit declaration of function 'DL_UART_Main_sendData' is invalid in C99 [-Wimplicit-function-declaration]
+        DL_UART_Main_sendData(UART1, *str++);
         ^
-main.c(60): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIME_16_CYCLES'
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
-                                   ^
-main.c(61): error: use of undeclared identifier 'DL_ADC12_MEM_IDX_01'
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_01, DL_ADC12_INPUT_CH_1,
-                                       ^
-main.c(61): error: use of undeclared identifier 'DL_ADC12_INPUT_CH_1'
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_01, DL_ADC12_INPUT_CH_1,
-                                                            ^
-main.c(62): error: use of undeclared identifier 'DL_ADC12_REF_VOLTAGE_VDDA'
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+main.c(130): warning: implicit declaration of function 'DL_UART_Main_getStatus' is invalid in C99 [-Wimplicit-function-declaration]
+        while (!(DL_UART_Main_getStatus(UART1) & DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY));
+                 ^
+main.c(130): error: use of undeclared identifier 'DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY'
+        while (!(DL_UART_Main_getStatus(UART1) & DL_UART_MAIN_STATUS_TX_BUFFER_EMPTY));
+                                                 ^
+main.c(131): warning: implicit declaration of function 'DL_UART_Main_sendData' is invalid in C99 [-Wimplicit-function-declaration]
+        DL_UART_Main_sendData(UART1, buf[--i]);
         ^
-main.c(62): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIME_16_CYCLES'
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
-                                   ^
-main.c(64): warning: implicit declaration of function 'DL_GPIO_initAnalogFunction' is invalid in C99 [-Wimplicit-function-declaration]
-    DL_GPIO_initAnalogFunction(GPIOA, DL_GPIO_PIN_4);
+main.c(136): warning: implicit declaration of function 'DL_GPIO_init' is invalid in C99 [-Wimplicit-function-declaration]
+    DL_GPIO_init();
     ^
-main.c(67): warning: implicit declaration of function 'DL_ADC12_enable' is invalid in C99 [-Wimplicit-function-declaration]
-    DL_ADC12_enable(ADC0);
-    ^
-main.c(76): error: use of undeclared identifier 'DL_DAC12_REF_VOLTAGE_VDDA'
-        .refVoltage = DL_DAC12_REF_VOLTAGE_VDDA,
-                      ^
-main.c(77): error: use of undeclared identifier 'DL_DAC12_OUTPUT_MODE_NORMAL'; did you mean 'DL_DAC12_OUTPUT_ENABLED'?
-        .outputMode = DL_DAC12_OUTPUT_MODE_NORMAL,
-                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
-                      DL_DAC12_OUTPUT_ENABLED
-./source/ti/driverlib\dl_dac12.h(72): note: 'DL_DAC12_OUTPUT_ENABLED' declared here
-    DL_DAC12_OUTPUT_ENABLED = DAC12_CTL1_OPS_OUT0,
-    ^
-main.c(78): error: use of undeclared identifier 'DL_DAC12_DATA_FORMAT_12_BIT_UNSIGNED'
-        .dataFormat = DL_DAC12_DATA_FORMAT_12_BIT_UNSIGNED
-                      ^
-main.c(81): error: use of undeclared identifier 'DL_DAC12_CHANNEL_0'
-    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_0, &dacConfig);
-                        ^
-main.c(82): error: use of undeclared identifier 'DL_DAC12_CHANNEL_1'
-    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_1, &dacConfig);
-                        ^
-main.c(84): warning: implicit declaration of function 'DL_GPIO_initAnalogFunction' is invalid in C99 [-Wimplicit-function-declaration]
-    DL_GPIO_initAnalogFunction(GPIOB, DL_GPIO_PIN_0);
-    ^
-fatal error: too many errors emitted, stopping now [-ferror-limit=]
-3 warnings and 20 errors generated.
+main.c(145): error: use of undeclared identifier 'DL_ADC12_STATUS_SEQ_DONE'
+        while (!(DL_ADC12_getStatus(ADC0) & DL_ADC12_STATUS_SEQ_DONE));
+                                            ^
+5 warnings and 9 errors generated.
 compiling main.c...
-".\Objects\TI_wheelchair_demo.axf" - 19 Error(s), 3 Warning(s).
+".\Objects\TI_wheelchair_demo.axf" - 9 Error(s), 5 Warning(s).
 
 <h2>Software Packages used:</h2>
 

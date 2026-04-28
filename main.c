@@ -5,19 +5,26 @@
 #include "dl_gpio.h"
 #include "dl_sysctl.h"
 
+#define CPUCLK_FREQ 48000000U
+
 #define JOY_CENTER 2048
 #define DEADZONE 100
+
+#define PIN_UART1_TX     IOMUX_PINCM15
+#define PIN_ADC0_CH0     IOMUX_PINCM19
+#define PIN_ADC0_CH1     IOMUX_PINCM20
+#define PIN_DAC0_OUT     IOMUX_PINCM29
 
 uint16_t adc_values[2] = {0, 0};
 
 void delay_ms(uint32_t ms) {
-    for (uint32_t i = 0; i < ms * 48000; i++) {
+    for (uint32_t i = 0; i < ms * (CPUCLK_FREQ / 10000); i++) {
         __NOP();
     }
 }
 
 void UART1_Init(void) {
-    DL_UART_Main_disablePower(UART1);
+    DL_UART_Main_enablePower(UART1);
     DL_UART_Main_reset(UART1);
     
     DL_UART_Main_ClockConfig uartClkConfig = {
@@ -27,22 +34,22 @@ void UART1_Init(void) {
     DL_UART_Main_setClockConfig(UART1, &uartClkConfig);
     
     DL_UART_Main_Config uartConfig = {
-        .wordLength = DL_UART_MAIN_WORD_LENGTH_8,
-        .stopBits = DL_UART_MAIN_STOP_BITS_1,
+        .wordLength = DL_UART_MAIN_WORD_LENGTH_8_BITS,
+        .stopBits = DL_UART_MAIN_STOP_BITS_ONE,
         .parity = DL_UART_MAIN_PARITY_NONE,
-        .direction = DL_UART_MAIN_DIRECTION_TX_ONLY,
+        .direction = DL_UART_MAIN_DIRECTION_TX,
         .flowControl = DL_UART_MAIN_FLOW_CONTROL_NONE
     };
     DL_UART_Main_init(UART1, &uartConfig);
-    DL_UART_Main_configBaudRate(UART1, DL_UART_MAIN_BAUD_RATE_115200, DL_SYSCLOCK_BUSCLK_FREQ);
+    DL_UART_Main_configBaudRate(UART1, CPUCLK_FREQ, 115200U);
     
-    DL_GPIO_initPeripheralOutputFunction(GPIOA, DL_GPIO_PIN_0, DL_GPIO_IOMUX_PINCM_PFUNC1);
+    DL_GPIO_initPeripheralOutputFunction(PIN_UART1_TX, DL_GPIO_IOMUX_PINCM_PFUNC1);
     
     DL_UART_Main_enable(UART1);
 }
 
 void ADC_Init(void) {
-    DL_ADC12_disablePower(ADC0);
+    DL_ADC12_enablePower(ADC0);
     DL_ADC12_reset(ADC0);
     
     DL_ADC12_ClockConfig adcClkConfig = {
@@ -56,39 +63,46 @@ void ADC_Init(void) {
         DL_ADC12_TRIG_SRC_SOFTWARE, DL_ADC12_SEQ_START_ADDR_00, DL_ADC12_SEQ_END_ADDR_01,
         DL_ADC12_SAMP_CONV_RES_12_BIT, DL_ADC12_SAMP_CONV_DATA_FORMAT_UNSIGNED);
     
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_00, DL_ADC12_INPUT_CH_0,
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
-    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_01, DL_ADC12_INPUT_CH_1,
-        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+    DL_ADC12_setSampleTime0(ADC0, DL_ADC12_SAMPLE_TIME_16_CYCLES);
     
-    DL_GPIO_initAnalogFunction(GPIOA, DL_GPIO_PIN_4);
-    DL_GPIO_initAnalogFunction(GPIOA, DL_GPIO_PIN_5);
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_0, DL_ADC12_INPUT_CHAN_0,
+        DL_ADC12_REFERENCE_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIMER_SOURCE_ST0,
+        DL_ADC12_AVERAGING_MODE_DISABLED, DL_ADC12_BURN_OUT_SOURCE_DISABLED,
+        DL_ADC12_TRIGGER_MODE_DISABLED, DL_ADC12_WINDOWS_COMP_MODE_DISABLED);
     
-    DL_ADC12_enable(ADC0);
-    DL_ADC12_startConversion(ADC0);
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_1, DL_ADC12_INPUT_CHAN_1,
+        DL_ADC12_REFERENCE_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIMER_SOURCE_ST0,
+        DL_ADC12_AVERAGING_MODE_DISABLED, DL_ADC12_BURN_OUT_SOURCE_DISABLED,
+        DL_ADC12_TRIGGER_MODE_DISABLED, DL_ADC12_WINDOWS_COMP_MODE_DISABLED);
+    
+    DL_GPIO_initPeripheralAnalogFunction(PIN_ADC0_CH0);
+    DL_GPIO_initPeripheralAnalogFunction(PIN_ADC0_CH1);
+    
+    DL_ADC12_enableConversions(ADC0);
 }
 
 void DAC_Init(void) {
-    DL_DAC12_disablePower(DAC0);
+    DL_DAC12_enablePower(DAC0);
     DL_DAC12_reset(DAC0);
     
     DL_DAC12_Config dacConfig = {
-        .refVoltage = DL_DAC12_REF_VOLTAGE_VDDA,
-        .outputMode = DL_DAC12_OUTPUT_MODE_NORMAL,
-        .dataFormat = DL_DAC12_DATA_FORMAT_12_BIT_UNSIGNED
+        .outputEnable = DL_DAC12_OUTPUT_ENABLED,
+        .resolution = DL_DAC12_RESOLUTION_12BIT,
+        .representation = DL_DAC12_REPRESENTATION_BINARY,
+        .voltageReferenceSource = DL_DAC12_VREF_SOURCE_VDDA_VSSA,
+        .amplifierSetting = DL_DAC12_AMP_ON,
+        .fifoEnable = DL_DAC12_FIFO_DISABLED,
+        .fifoTriggerSource = DL_DAC12_FIFO_TRIGGER_SAMPLETIMER,
+        .dmaTriggerEnable = DL_DAC12_DMA_TRIGGER_DISABLED,
+        .sampleTimeGeneratorEnable = DL_DAC12_SAMPLETIMER_DISABLE,
+        .sampleRate = DL_DAC12_SAMPLES_PER_SECOND_1K
     };
     
-    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_0, &dacConfig);
-    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_1, &dacConfig);
+    DL_DAC12_init(DAC0, &dacConfig);
     
-    DL_GPIO_initAnalogFunction(GPIOB, DL_GPIO_PIN_0);
-    DL_GPIO_initAnalogFunction(GPIOB, DL_GPIO_PIN_1);
+    DL_GPIO_initPeripheralAnalogFunction(PIN_DAC0_OUT);
     
-    DL_DAC12_output12(DAC0, DL_DAC12_CHANNEL_0, JOY_CENTER);
-    DL_DAC12_output12(DAC0, DL_DAC12_CHANNEL_1, JOY_CENTER);
-    
-    DL_DAC12_enable(DAC0, DL_DAC12_CHANNEL_0);
-    DL_DAC12_enable(DAC0, DL_DAC12_CHANNEL_1);
+    DL_DAC12_output12(DAC0, JOY_CENTER);
 }
 
 void UART_SendString(const char* str) {
@@ -130,31 +144,25 @@ int main(void) {
     while (1) {
         while (!(DL_ADC12_getStatus(ADC0) & DL_ADC12_STATUS_SEQ_DONE));
         
-        adc_values[0] = DL_ADC12_getMemResult(ADC0, DL_ADC12_MEM_IDX_00);
-        adc_values[1] = DL_ADC12_getMemResult(ADC0, DL_ADC12_MEM_IDX_01);
+        adc_values[0] = DL_ADC12_getMemResult(ADC0, DL_ADC12_MEM_IDX_0);
+        adc_values[1] = DL_ADC12_getMemResult(ADC0, DL_ADC12_MEM_IDX_1);
         
         uint16_t x_raw = adc_values[0];
         uint16_t y_raw = adc_values[1];
-        uint16_t dac_x = JOY_CENTER;
-        uint16_t dac_y = JOY_CENTER;
+        uint16_t dac_value = JOY_CENTER;
         
-        if ((x_raw > JOY_CENTER + DEADZONE || x_raw < JOY_CENTER - DEADZONE) ||
-            (y_raw > JOY_CENTER + DEADZONE || y_raw < JOY_CENTER - DEADZONE)) {
-            dac_x = x_raw;
-            dac_y = y_raw;
+        if ((x_raw > JOY_CENTER + DEADZONE || x_raw < JOY_CENTER - DEADZONE)) {
+            dac_value = x_raw;
         }
         
-        DL_DAC12_output12(DAC0, DL_DAC12_CHANNEL_0, dac_x);
-        DL_DAC12_output12(DAC0, DL_DAC12_CHANNEL_1, dac_y);
+        DL_DAC12_output12(DAC0, dac_value);
         
         UART_SendString("ADC X: ");
         UART_SendNumber(x_raw);
         UART_SendString(" Y: ");
         UART_SendNumber(y_raw);
-        UART_SendString(" | DAC X: ");
-        UART_SendNumber(dac_x);
-        UART_SendString(" Y: ");
-        UART_SendNumber(dac_y);
+        UART_SendString(" | DAC: ");
+        UART_SendNumber(dac_value);
         UART_SendString("\r\n");
         
         delay_ms(100);

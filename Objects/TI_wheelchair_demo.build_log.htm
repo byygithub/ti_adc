@@ -1,0 +1,124 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.26.2.0
+Copyright (C) 2018 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: NULL NULL, HP Inc., LIC=----
+ 
+Tool Versions:
+Toolchain:       MDK-Lite  Version: 5.26.2.0
+Toolchain Path:  C:\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.10.1
+Assembler:       Armasm.exe V6.10.1
+Linker/Locator:  ArmLink.exe V6.10.1
+Library Manager: ArmAr.exe V6.10.1
+Hex Converter:   FromElf.exe V6.10.1
+CPU DLL:         SARMCM3.DLL V5.26.2.0
+Dialog DLL:      DARMCM1.DLL V1.19.1.0
+Target DLL:      UL2CM3.DLL V1.161.6.0
+Dialog DLL:      TARMCM1.DLL V1.14.0.0
+ 
+<h2>Project:</h2>
+E:\TI_wheelchair\TI_wheelchair_demo\TI_wheelchair_demo.uvprojx
+Project File Date:  04/28/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.10.1', folder: 'C:\Keil_v5\ARM\ARMCLANG\Bin'
+Build target 'TI_wheelchair_demo'
+main.c(30): error: use of undeclared identifier 'DL_UART_MAIN_WORD_LENGTH_8'
+        .wordLength = DL_UART_MAIN_WORD_LENGTH_8,
+                      ^
+main.c(31): error: use of undeclared identifier 'DL_UART_MAIN_STOP_BITS_1'
+        .stopBits = DL_UART_MAIN_STOP_BITS_1,
+                    ^
+main.c(33): error: use of undeclared identifier 'DL_UART_MAIN_DIRECTION_TX_ONLY'; did you mean 'DL_UART_DIRECTION_TX_RX'?
+        .direction = DL_UART_MAIN_DIRECTION_TX_ONLY,
+                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                     DL_UART_DIRECTION_TX_RX
+./source\ti/driverlib/dl_uart.h(359): note: 'DL_UART_DIRECTION_TX_RX' declared here
+    DL_UART_DIRECTION_TX_RX = (UART_CTL0_RXE_ENABLE | UART_CTL0_TXE_ENABLE),
+    ^
+main.c(37): error: use of undeclared identifier 'DL_UART_MAIN_BAUD_RATE_115200'
+    DL_UART_Main_configBaudRate(UART1, DL_UART_MAIN_BAUD_RATE_115200, DL_SYSCLOCK_BUSCLK_FREQ);
+                                       ^
+main.c(37): error: use of undeclared identifier 'DL_SYSCLOCK_BUSCLK_FREQ'
+    DL_UART_Main_configBaudRate(UART1, DL_UART_MAIN_BAUD_RATE_115200, DL_SYSCLOCK_BUSCLK_FREQ);
+                                                                      ^
+main.c(39): error: use of undeclared identifier 'DL_GPIO_IOMUX_PINCM_PFUNC1'
+    DL_GPIO_initPeripheralOutputFunction(GPIOA, DL_GPIO_PIN_0, DL_GPIO_IOMUX_PINCM_PFUNC1);
+                                                               ^
+main.c(59): error: use of undeclared identifier 'DL_ADC12_MEM_IDX_00'
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_00, DL_ADC12_INPUT_CH_0,
+                                       ^
+main.c(59): error: use of undeclared identifier 'DL_ADC12_INPUT_CH_0'
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_00, DL_ADC12_INPUT_CH_0,
+                                                            ^
+main.c(60): error: use of undeclared identifier 'DL_ADC12_REF_VOLTAGE_VDDA'
+        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+        ^
+main.c(60): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIME_16_CYCLES'
+        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+                                   ^
+main.c(61): error: use of undeclared identifier 'DL_ADC12_MEM_IDX_01'
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_01, DL_ADC12_INPUT_CH_1,
+                                       ^
+main.c(61): error: use of undeclared identifier 'DL_ADC12_INPUT_CH_1'
+    DL_ADC12_configConversionMem(ADC0, DL_ADC12_MEM_IDX_01, DL_ADC12_INPUT_CH_1,
+                                                            ^
+main.c(62): error: use of undeclared identifier 'DL_ADC12_REF_VOLTAGE_VDDA'
+        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+        ^
+main.c(62): error: use of undeclared identifier 'DL_ADC12_SAMPLE_TIME_16_CYCLES'
+        DL_ADC12_REF_VOLTAGE_VDDA, DL_ADC12_SAMPLE_TIME_16_CYCLES);
+                                   ^
+main.c(64): warning: implicit declaration of function 'DL_GPIO_initAnalogFunction' is invalid in C99 [-Wimplicit-function-declaration]
+    DL_GPIO_initAnalogFunction(GPIOA, DL_GPIO_PIN_4);
+    ^
+main.c(67): warning: implicit declaration of function 'DL_ADC12_enable' is invalid in C99 [-Wimplicit-function-declaration]
+    DL_ADC12_enable(ADC0);
+    ^
+main.c(76): error: use of undeclared identifier 'DL_DAC12_REF_VOLTAGE_VDDA'
+        .refVoltage = DL_DAC12_REF_VOLTAGE_VDDA,
+                      ^
+main.c(77): error: use of undeclared identifier 'DL_DAC12_OUTPUT_MODE_NORMAL'; did you mean 'DL_DAC12_OUTPUT_ENABLED'?
+        .outputMode = DL_DAC12_OUTPUT_MODE_NORMAL,
+                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+                      DL_DAC12_OUTPUT_ENABLED
+./source/ti/driverlib\dl_dac12.h(72): note: 'DL_DAC12_OUTPUT_ENABLED' declared here
+    DL_DAC12_OUTPUT_ENABLED = DAC12_CTL1_OPS_OUT0,
+    ^
+main.c(78): error: use of undeclared identifier 'DL_DAC12_DATA_FORMAT_12_BIT_UNSIGNED'
+        .dataFormat = DL_DAC12_DATA_FORMAT_12_BIT_UNSIGNED
+                      ^
+main.c(81): error: use of undeclared identifier 'DL_DAC12_CHANNEL_0'
+    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_0, &dacConfig);
+                        ^
+main.c(82): error: use of undeclared identifier 'DL_DAC12_CHANNEL_1'
+    DL_DAC12_init(DAC0, DL_DAC12_CHANNEL_1, &dacConfig);
+                        ^
+main.c(84): warning: implicit declaration of function 'DL_GPIO_initAnalogFunction' is invalid in C99 [-Wimplicit-function-declaration]
+    DL_GPIO_initAnalogFunction(GPIOB, DL_GPIO_PIN_0);
+    ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+3 warnings and 20 errors generated.
+compiling main.c...
+".\Objects\TI_wheelchair_demo.axf" - 19 Error(s), 3 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: TexasInstruments
+                https://software-dl.ti.com/msp430/esd/MSPM0-CMSIS/MSPM0G1X0X_G3X0X/latest/exports/TexasInstruments.MSPM0G1X0X_G3X0X_DFP.1.3.1.pack
+                TexasInstruments.MSPM0G1X0X_G3X0X_DFP.1.3.1
+                Device Family Pack for Texas Instruments MSPM0G1X0X_G3X0X Series
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_TI_wheelchair_demo
+
+<h2>Collection of Component Files used:</h2>
+Target not created.
+Build Time Elapsed:  00:00:02
+</pre>
+</body>
+</html>
